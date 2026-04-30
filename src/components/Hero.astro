@@ -101,21 +101,15 @@
       this._bindEvents();
       this._startScrambling();
       this._monitorPerformance();
-
-      // Then start the character animation
       this._createInitialAnimation();
     }
 
     _createInitialAnimation() {
-      // Create a deep copy of the character grid
       const originalGrid = [];
       for (let i = 0; i < this.charGrid.length; i++) {
         originalGrid.push({ ...this.charGrid[i] });
       }
-
-      // Clear the char grid but preserve word characters for visibility
       this.charGrid.forEach(cell => {
-        // Preserve word characters but make other characters empty
         if (!cell.isWordChar) {
           cell.char = ' ';
           cell.brightness = 0;
